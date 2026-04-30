@@ -5,8 +5,17 @@ import streamlit as st
 from agents.slack_fetcher import fetch
 from agents.graph_analyzer import analyze
 from agents.insight_writer import write
+from components.config import get_secret
 import db.redis_cache as redis_cache
 import db.postgres as postgres
+
+
+def _pg_enabled() -> bool:
+    return bool(get_secret("POSTGRES_URL"))
+
+
+def _redis_enabled() -> bool:
+    return bool(get_secret("REDIS_URL"))
 
 
 def run(params: dict, status=None) -> dict:
@@ -31,7 +40,7 @@ def run(params: dict, status=None) -> dict:
         return st.session_state["analysis_result"]
 
     # 2. Redis 캐시 확인
-    if not refresh:
+    if not refresh and _redis_enabled():
         cached = redis_cache.get(params)
         if cached is not None:
             _log("⚡ Redis 캐시 히트 — 분석 결과를 불러옵니다.")
@@ -46,14 +55,15 @@ def run(params: dict, status=None) -> dict:
 
     messages_df = None
     from_db = False
-    try:
-        if not refresh and postgres.has_snapshot(channel_ids, date_from, date_to):
-            _log("🗄️ DB 스냅샷 발견 — DB에서 메시지를 불러옵니다.")
-            messages_df = postgres.load_messages(channel_ids, date_from, date_to)
-            if not messages_df.empty:
-                from_db = True
-    except Exception as e:
-        _log(f"⚠️ DB 조회 실패 ({e}) — Slack API로 수집합니다.")
+    if _pg_enabled():
+        try:
+            if not refresh and postgres.has_snapshot(channel_ids, date_from, date_to):
+                _log("🗄️ DB 스냅샷 발견 — DB에서 메시지를 불러옵니다.")
+                messages_df = postgres.load_messages(channel_ids, date_from, date_to)
+                if not messages_df.empty:
+                    from_db = True
+        except Exception as e:
+            _log(f"⚠️ DB 조회 실패 ({e}) — Slack API로 수집합니다.")
 
     # 4. Slack API 수집
     if messages_df is None or messages_df.empty:
@@ -62,18 +72,19 @@ def run(params: dict, status=None) -> dict:
         _log(f"✅ 메시지 {len(messages_df):,}건 수집 완료")
 
         # 4a. PostgreSQL에 저장
-        try:
-            postgres.upsert_messages(messages_df)
-            postgres.record_snapshot(
-                workspace_id=params.get("workspace_id", ""),
-                channel_ids=channel_ids,
-                date_from=date_from,
-                date_to=date_to,
-                message_count=len(messages_df),
-            )
-            _log("💾 DB 저장 완료")
-        except Exception as e:
-            _log(f"⚠️ DB 저장 실패 ({e}) — 계속 진행합니다.")
+        if _pg_enabled():
+            try:
+                postgres.upsert_messages(messages_df)
+                postgres.record_snapshot(
+                    workspace_id=params.get("workspace_id", ""),
+                    channel_ids=channel_ids,
+                    date_from=date_from,
+                    date_to=date_to,
+                    message_count=len(messages_df),
+                )
+                _log("💾 DB 저장 완료")
+            except Exception as e:
+                _log(f"⚠️ DB 저장 실패 ({e}) — 계속 진행합니다.")
     else:
         _log(f"✅ DB에서 메시지 {len(messages_df):,}건 로드 완료")
 
@@ -101,11 +112,12 @@ def run(params: dict, status=None) -> dict:
     }
 
     # 7. Redis 캐시 저장
-    try:
-        redis_cache.set(params, result)
-        _log("🔴 Redis 캐시 저장 완료")
-    except Exception as e:
-        _log(f"⚠️ Redis 저장 실패 ({e})")
+    if _redis_enabled():
+        try:
+            redis_cache.set(params, result)
+            _log("🔴 Redis 캐시 저장 완료")
+        except Exception as e:
+            _log(f"⚠️ Redis 저장 실패 ({e})")
 
     st.session_state["analysis_result"] = result
     st.session_state["analysis_params"] = params
