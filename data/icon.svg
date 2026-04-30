@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a1f3c"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </radialGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#36C5F0" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#36C5F0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2EB67D" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#2EB67D" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur1">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="blur2">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- 배경 -->
+  <rect width="512" height="512" rx="80" fill="url(#bg)"/>
+
+  <!-- 글로우 효과 -->
+  <circle cx="200" cy="200" r="120" fill="url(#glow1)" filter="url(#blur1)"/>
+  <circle cx="330" cy="320" r="100" fill="url(#glow2)" filter="url(#blur1)"/>
+
+  <!-- 엣지 (연결선) -->
+  <!-- 중앙 → 좌상단 -->
+  <line x1="256" y1="220" x2="150" y2="155" stroke="#36C5F0" stroke-width="2.5" stroke-opacity="0.6" stroke-linecap="round"/>
+  <!-- 중앙 → 우상단 -->
+  <line x1="256" y1="220" x2="370" y2="160" stroke="#2EB67D" stroke-width="2.5" stroke-opacity="0.6" stroke-linecap="round"/>
+  <!-- 중앙 → 좌하단 -->
+  <line x1="256" y1="280" x2="145" y2="355" stroke="#ECB22E" stroke-width="2.5" stroke-opacity="0.6" stroke-linecap="round"/>
+  <!-- 중앙 → 우하단 -->
+  <line x1="256" y1="280" x2="370" y2="360" stroke="#E01E5A" stroke-width="2.5" stroke-opacity="0.6" stroke-linecap="round"/>
+  <!-- 좌상단 → 우상단 -->
+  <line x1="150" y1="155" x2="370" y2="160" stroke="#36C5F0" stroke-width="1.5" stroke-opacity="0.3" stroke-linecap="round"/>
+  <!-- 좌하단 → 우하단 -->
+  <line x1="145" y1="355" x2="370" y2="360" stroke="#ECB22E" stroke-width="1.5" stroke-opacity="0.3" stroke-linecap="round"/>
+  <!-- 좌상단 → 좌하단 -->
+  <line x1="150" y1="155" x2="145" y2="355" stroke="#2EB67D" stroke-width="1.5" stroke-opacity="0.3" stroke-linecap="round"/>
+  <!-- 우상단 → 우하단 -->
+  <line x1="370" y1="160" x2="370" y2="360" stroke="#E01E5A" stroke-width="1.5" stroke-opacity="0.3" stroke-linecap="round"/>
+
+  <!-- 엣지 글로우 -->
+  <line x1="256" y1="220" x2="150" y2="155" stroke="#36C5F0" stroke-width="6" stroke-opacity="0.15" stroke-linecap="round" filter="url(#blur2)"/>
+  <line x1="256" y1="220" x2="370" y2="160" stroke="#2EB67D" stroke-width="6" stroke-opacity="0.15" stroke-linecap="round" filter="url(#blur2)"/>
+  <line x1="256" y1="280" x2="145" y2="355" stroke="#ECB22E" stroke-width="6" stroke-opacity="0.15" stroke-linecap="round" filter="url(#blur2)"/>
+  <line x1="256" y1="280" x2="370" y2="360" stroke="#E01E5A" stroke-width="6" stroke-opacity="0.15" stroke-linecap="round" filter="url(#blur2)"/>
+
+  <!-- 중앙 노드 (크고 밝게) -->
+  <circle cx="256" cy="250" r="38" fill="#1a1f3c"/>
+  <circle cx="256" cy="250" r="38" fill="#36C5F0" fill-opacity="0.15"/>
+  <circle cx="256" cy="250" r="34" fill="none" stroke="#36C5F0" stroke-width="3"/>
+  <circle cx="256" cy="250" r="14" fill="#36C5F0"/>
+  <circle cx="256" cy="250" r="38" fill="#36C5F0" fill-opacity="0.1" filter="url(#blur2)"/>
+
+  <!-- 좌상단 노드 (초록) -->
+  <circle cx="150" cy="155" r="28" fill="#1a1f3c"/>
+  <circle cx="150" cy="155" r="24" fill="none" stroke="#2EB67D" stroke-width="2.5"/>
+  <circle cx="150" cy="155" r="10" fill="#2EB67D"/>
+  <circle cx="150" cy="155" r="28" fill="#2EB67D" fill-opacity="0.1" filter="url(#blur2)"/>
+
+  <!-- 우상단 노드 (초록 연한) -->
+  <circle cx="370" cy="160" r="24" fill="#1a1f3c"/>
+  <circle cx="370" cy="160" r="20" fill="none" stroke="#2EB67D" stroke-width="2" stroke-opacity="0.8"/>
+  <circle cx="370" cy="160" r="8" fill="#2EB67D" fill-opacity="0.8"/>
+
+  <!-- 좌하단 노드 (노랑) -->
+  <circle cx="145" cy="355" r="24" fill="#1a1f3c"/>
+  <circle cx="145" cy="355" r="20" fill="none" stroke="#ECB22E" stroke-width="2.5"/>
+  <circle cx="145" cy="355" r="8" fill="#ECB22E"/>
+  <circle cx="145" cy="355" r="24" fill="#ECB22E" fill-opacity="0.1" filter="url(#blur2)"/>
+
+  <!-- 우하단 노드 (빨강) -->
+  <circle cx="370" cy="360" r="26" fill="#1a1f3c"/>
+  <circle cx="370" cy="360" r="22" fill="none" stroke="#E01E5A" stroke-width="2.5"/>
+  <circle cx="370" cy="360" r="9" fill="#E01E5A"/>
+  <circle cx="370" cy="360" r="26" fill="#E01E5A" fill-opacity="0.1" filter="url(#blur2)"/>
+
+  <!-- 작은 위성 노드들 -->
+  <line x1="150" y1="155" x2="95" y2="110" stroke="#36C5F0" stroke-width="1.2" stroke-opacity="0.35"/>
+  <circle cx="95" cy="110" r="9" fill="#36C5F0" fill-opacity="0.7"/>
+
+  <line x1="370" y1="160" x2="430" y2="115" stroke="#2EB67D" stroke-width="1.2" stroke-opacity="0.35"/>
+  <circle cx="430" cy="115" r="9" fill="#2EB67D" fill-opacity="0.7"/>
+
+  <line x1="145" y1="355" x2="90" y2="400" stroke="#ECB22E" stroke-width="1.2" stroke-opacity="0.35"/>
+  <circle cx="90" cy="400" r="9" fill="#ECB22E" fill-opacity="0.7"/>
+
+  <line x1="370" y1="360" x2="425" y2="408" stroke="#E01E5A" stroke-width="1.2" stroke-opacity="0.35"/>
+  <circle cx="425" cy="408" r="9" fill="#E01E5A" fill-opacity="0.7"/>
+</svg>

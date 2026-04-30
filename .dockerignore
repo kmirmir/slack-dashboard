@@ -1,0 +1,13 @@
+.env
+.git
+.gitignore
+.ruff_cache
+__pycache__
+*.pyc
+.pytest_cache
+tests/
+docs/
+*.md
+data/*.json
+data/*.csv
+data/*.parquet
